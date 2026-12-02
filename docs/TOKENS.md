@@ -1,6 +1,8 @@
+> Paths such as `tools/…` and `refs/…` below refer to the development repository this bundle was built in (they hold the measuring harness and copies of the installed DSH stylesheets). This repository ships the theme itself.
+
 # Brutal Garden token map
 
-Generated from `theme/client.tokens.js` by `node tools/token-coverage.cjs --md`.
+Generated from `client.tokens.js` by `node tools/token-coverage.cjs --md`.
 Do not edit by hand: change the source and regenerate.
 
 ## Semantic layer
@@ -12,7 +14,7 @@ not mapped: it is a `backdrop-filter`, not a color.
 ## Syntax highlighting
 
 shiki in DSH runs on a **css-variables theme**: the highlighter emits `var(--shiki-token-*)`,
-and the values come from `refs/dsh/installed/shiki.css`. There are no inline colors on the
+and the values come from the installed `shiki.css`. There are no inline colors on the
 tokens, so the highlighting palette is overridden by a normal token override — inline on
 `body` beats both `:root` and `body[data-ds-dark-theme]`.
 

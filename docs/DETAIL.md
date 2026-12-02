@@ -5,7 +5,7 @@ rounded corner, hard offset shadows instead of blurred ones, 2–3 px frames. A 
 of the visual logic of [obsidian-brutalgarden](https://github.com/rustam-aka-rust/obsidian-brutalgarden)
 (MIT) onto the DSH client layer.
 
-![Brutal Garden: dark scheme](refs/analysis/stage5-dark.png)
+![Brutal Garden: dark scheme](screenshots/app-dark.png)
 
 ## What it does
 
@@ -47,7 +47,7 @@ tokens on `dispose`, and no files are left in the profile.
 
 ## Checks
 
-The theme is not "by eye": six gates in `tools/` check token coverage, contrast, chunk
+The theme is not "by eye": six gates in the development repository check token coverage, contrast, chunk
 loader semantics, geometry, components and live-window pixels. Details and commands are in
 the bundle's `README.md`.
 

@@ -1,6 +1,8 @@
+> Paths such as `tools/…` and `refs/…` below refer to the development repository this bundle was built in (they hold the measuring harness and copies of the installed DSH stylesheets). This repository ships the theme itself.
+
 # Components layer (stage 4)
 
-File: `theme/client.components.js` → `COMPONENTS_CSS`, injected as a separate
+File: `client.components.js` → `COMPONENTS_CSS`, injected as a separate
 `<style data-dsh-layer="components">`. The palette and geometry live in other layers; here
 there is only what those tokens and the global reset cannot express — **structure** that
 the stock rules never declared.

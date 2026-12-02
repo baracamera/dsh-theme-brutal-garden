@@ -1,7 +1,9 @@
+> Paths such as `tools/…` and `refs/…` below refer to the development repository this bundle was built in (they hold the measuring harness and copies of the installed DSH stylesheets). This repository ships the theme itself.
+
 # Shape layer (stage 3)
 
-Color lives in `theme/client.tokens.js`. Everything that is not color (corners, frames,
-shadows, focus) lives in `theme/client.shape.js` and is injected as a single `<style>`
+Color lives in `client.tokens.js`. Everything that is not color (corners, frames,
+shadows, focus) lives in `client.shape.js` and is injected as a single `<style>`
 inside `ctx.effect`.
 
 ## Why CSS, not tokens
@@ -98,13 +100,13 @@ component sheets, and it occurs in two forms:
    `._outline_1ulci_56 { border: .5px solid transparent; box-shadow: inset 0 0 0
    var(--dsh-hairline-width, .5px) var(--dsh-button-outline-color, …) }`.
    The width comes from the DPR-aware hairline (≈1 device px at any scale), so
-   `border-width` does not touch them — that is exactly how "Delete" ("Delete") stayed at
+   `border-width` does not touch them — that is exactly how "Delete" stayed at
    1 px. Here the ring itself is redrawn:
    `[class*="_outline_"] { box-shadow: inset 0 0 0 2px var(--dsh-button-outline-color, …) }`,
    keeping the color variable so red buttons stay red. The `_outline_` name was checked
    across the whole bundle: there are no other consumers.
 
-Live-window measurement: on "Open settings file" ("Open settings file") the ring was
+Live-window measurement: on "Open settings file" the ring was
 1 device px, now it is 2.
 
 ## Verification
@@ -132,6 +134,6 @@ Client bundle code is picked up **only when the app restarts**. The bundle revis
 (`artifactRevision` by mtime/ctime/size) is recomputed in `reconcilePackage` on a
 client-module `flush`, not on the fact of a file edit; while the revision is the same, the
 renderer keeps the previous module. `plugin_manager set_bundle` (disable/enable) restarts
-effects but does not re-read code. The "Reload page" ("Reload page") menu
+effects but does not re-read code. The "Reload page" menu
 (`role: reload`) is absent from the release build — it is built only in development. Hence
 the order: edits → harness → app restart → live-window screenshot.
