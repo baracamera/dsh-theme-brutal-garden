@@ -44,7 +44,7 @@ Not a single blur: every shadow is checked as "third length = 0" in the harness.
 
 ```js
 window.__ModuleLoader__.load({
-  id: '@local/dsh-theme-brutal-garden/client',  // ← exactly this tail
+  id: 'dsh-theme-brutal-garden/client',  // ← exactly this tail
   chunk: 'client.shape.js',
   factory() { … },
 })

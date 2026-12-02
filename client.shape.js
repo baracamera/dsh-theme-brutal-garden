@@ -25,7 +25,7 @@ window.__ModuleLoader__.load({
   // and require.async then fails with "loaded without registering" — which
   // takes the whole bundle down, palette included. Both chunks of one package
   // therefore register under the same owner id.
-  id: '@local/dsh-theme-brutal-garden/client',
+  id: 'dsh-theme-brutal-garden/client',
   chunk: 'client.shape.js',
   factory() {
     // Brutal Garden's hard-shadow colour: ink on paper, a lime glow on warm

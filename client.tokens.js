@@ -10,7 +10,7 @@
 // require.async('./client.tokens.js'), which keeps the map reviewable on its own
 // while the module system invalidates it together with the bundle on reload.
 window.__ModuleLoader__.load({
-  id: '@local/dsh-theme-brutal-garden/client',
+  id: 'dsh-theme-brutal-garden/client',
   chunk: 'client.tokens.js',
   factory() {
     // Paper ramp (.theme-light --color-base-*).

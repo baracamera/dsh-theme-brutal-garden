@@ -20,9 +20,9 @@
 //
 // Values ported from obsidian-brutalgarden (MIT).
 window.__ModuleLoader__.load({
-  id: '@local/dsh-theme-brutal-garden',
+  id: 'dsh-theme-brutal-garden',
   factory(require) {
-    const PACKAGE = '@local/dsh-theme-brutal-garden'
+    const PACKAGE = 'dsh-theme-brutal-garden'
 
     return {
       inject: ['theme'],

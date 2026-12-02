@@ -23,7 +23,7 @@ dsh plugin --profile theme-test add "C:\Users\RB\Work\brutal-garden-DSH\theme"
 ```
 
 The command does **two** things, and the second is not obvious: it adds the dependency
-`"@local/dsh-theme-brutal-garden": "link:C:/…/theme"` **and** writes the package into
+`"dsh-theme-brutal-garden": "link:C:/…/theme"` **and** writes the package into
 `dsh.profile.bundles`. Without the record in `bundles` the package sits in `node_modules`,
 but its `cordis.patch.yml` is not applied — the theme simply does not load.
 

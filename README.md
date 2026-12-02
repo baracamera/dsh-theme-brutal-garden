@@ -40,7 +40,7 @@ The theme is a normal DSH plugin bundle. Pick whichever route suits you.
 
 ```
 plugin_manager install_bundle   target: <absolute path to this folder>
-plugin_manager set_bundle       target: @local/dsh-theme-brutal-garden, enabled: true
+plugin_manager set_bundle       target: dsh-theme-brutal-garden, enabled: true
 ```
 
 **3. CLI, into a specific profile** (verified end to end on a fresh profile):

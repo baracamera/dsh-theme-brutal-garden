@@ -16,7 +16,7 @@
 //
 // Specificity notes are inline where the stock sheet would otherwise win.
 window.__ModuleLoader__.load({
-  id: '@local/dsh-theme-brutal-garden/client',
+  id: 'dsh-theme-brutal-garden/client',
   chunk: 'client.components.js',
   factory() {
     const LIME = '#c2f970'
