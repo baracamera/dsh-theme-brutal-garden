@@ -1,0 +1,5 @@
+# Nothing in this bundle is generated at publish time, but keep the usual noise out.
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

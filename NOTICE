@@ -1,0 +1,44 @@
+# Notice on derived work
+
+This bundle is a port of the visual language of **BrutalGarden**, an Obsidian
+theme:
+
+- source: https://github.com/rustam-aka-rust/obsidian-brutalgarden
+- author: rustam-aka-rust
+- license: MIT (as stated by the repository)
+
+## What was taken from the source
+
+- the colour ramps (Paper `#f4f4f0`, Soft Night `#1c1917`, lime `#c2f970`,
+  blue `#2e5cff` / `#6f8dff`, orange `#ff6b35` / `#ff8c5f`) and their assignment
+  to surfaces, borders, labels and accents (`theme/client.tokens.js`);
+- the geometry rules: radius strictly 0, borders 2–3 px, hard offset shadows with
+  no blur (`theme/client.shape.js`);
+- the component treatments for quotes, tables, inline code, code blocks, links,
+  highlights and selection (`theme/client.components.js`), ported from sections
+  5, 6, 9, 10 and 11 of the source `theme.css`.
+
+## What is original to this port
+
+- the mapping onto DeepSeek Harness' token system (157 semantic tokens plus 38
+  neutral static ramp steps), including the warm remap of the cool neutral ramps;
+- every selector in `theme/client.components.js` — the upstream file targets
+  Obsidian's DOM, none of it applies to DSH, where component classes are
+  CSS-modules hashes;
+- the light-scheme adaptation (for example the quote rule uses
+  `--dsw-alias-link`, which is blue on paper and lime on stone, because raw
+  `#2e5cff` sits at ~2.5:1 against `#26211e`);
+- all tooling in `tools/` and all gates.
+
+## Redistribution
+
+The upstream MIT license travels with this bundle as `LICENSE-BrutalGarden` —
+the verbatim text from the repository above, including its copyright notice
+("Copyright (c) 2026 Rustam Agamaliev"). It covers the palettes and rules listed
+above, which are substantial portions of the upstream work.
+
+The files this port was written from were fetched as `theme.css` and
+`manifest.json`; the fetcher did not include `LICENSE`, so it was retrieved
+separately from the same repository and is reproduced untouched.
+
+The code of this port itself is licensed under `LICENSE` (MIT).

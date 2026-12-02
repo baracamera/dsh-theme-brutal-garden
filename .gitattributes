@@ -1,0 +1,4 @@
+# Keep the sources byte-identical across platforms: this bundle is plain JS/CSS
+# text, and a CRLF/LF mix shows up as phantom diffs for anyone on Windows.
+* text=auto eol=lf
+*.png binary

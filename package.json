@@ -1,0 +1,49 @@
+{
+  "name": "@local/dsh-theme-brutal-garden",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Brutal Garden theme for DeepSeek Harness: warm stone surfaces, lime accent, sharp corners and hard offset shadows.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "dsh-bundle",
+    "dsh-theme",
+    "theme",
+    "brutalism",
+    "neo-brutalism"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client.tokens.js",
+    "client.shape.js",
+    "client.components.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "LICENSE-BrutalGarden",
+    "NOTICE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme"
+      ]
+    }
+  }
+}
