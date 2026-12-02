@@ -31,27 +31,29 @@ leaves your font choice in the DSH settings alone.
 
 ## Installation
 
-The theme is a normal DSH plugin bundle. Pick whichever route suits you.
+The theme is a normal DSH plugin bundle, published to npm as
+[`dsh-theme-brutal-garden`](https://www.npmjs.com/package/dsh-theme-brutal-garden). Pick whichever
+route suits you.
 
-**1. Plugin manager UI.** Plugins → Add plugin, point it at the folder containing
-`package.json`, then restart the app.
-
-**2. Agent tooling.** From a DSH session:
-
-```
-plugin_manager install_bundle   target: <absolute path to this folder>
-plugin_manager set_bundle       target: dsh-theme-brutal-garden, enabled: true
-```
-
-**3. CLI, into a specific profile** (verified end to end on a fresh profile):
+**1. CLI, from npm** (fastest, and what the market uses):
 
 ```powershell
-dsh plugin --profile <profile> add "<absolute path to this folder>"
+dsh plugin --profile <profile> add dsh-theme-brutal-garden
 dsh <profile>
 ```
 
-This is the one-liner that also registers the bundle in the profile's
-`dsh.profile.bundles` — without that record the package sits in `node_modules` and never loads.
+**2. Plugin manager UI.** Plugins → Add plugin, point it at this folder, then restart the app.
+
+**3. Agent tooling.** From a DSH session:
+
+```
+plugin_manager install_bundle   target: dsh-theme-brutal-garden
+plugin_manager set_bundle       target: dsh-theme-brutal-garden, enabled: true
+```
+
+Installing from a path instead of npm works too (`dsh plugin --profile <profile> add "<path>"`).
+Any of these also registers the bundle in the profile's `dsh.profile.bundles` — without that record
+the package sits in `node_modules` and never loads.
 
 Either way, **restart the app**: the client bundle is picked up only on a new load.
 To check the install, the chat palette becomes stone `#1c1917`, the send button turns
