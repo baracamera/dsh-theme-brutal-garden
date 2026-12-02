@@ -6,6 +6,14 @@ A port of the visual language of [obsidian-brutalgarden](https://github.com/rust
 onto the DSH client layer: the palette, the geometry rules and the component
 treatments are taken from that theme (MIT), everything Harness-specific is new.
 
+> **Credits.** The visual language — palette, geometry rules, component treatments — comes
+> from **[BrutalGarden](https://github.com/rustam-aka-rust/obsidian-brutalgarden)** by
+> [rustam-aka-rust](https://github.com/rustam-aka-rust), an Obsidian theme under the MIT
+> license. This repository carries none of that codebase: it is a re-implementation of the
+> same ideas for a different application. The upstream license ships verbatim as
+> [`LICENSE-BrutalGarden`](LICENSE-BrutalGarden); what exactly was taken is listed in
+> [`NOTICE`](NOTICE).
+
 `MIT` ・ DSH `0.2.2-rc.5` ・ Windows 11 verified ・ light + dark
 
 ![Brutal Garden on DeepSeek Harness, dark scheme](screenshots/app-dark.png)
@@ -125,3 +133,12 @@ distributed under MIT. Its license, including the copyright notice
 to this port is described in [`NOTICE`](NOTICE).
 
 Not affiliated with or endorsed by DeepSeek.
+
+## Built with
+
+The port, its measuring harness and this repository were produced in a DeepSeek Harness
+session: the agent wrote the layers, ran the gates and the live-window measurements, the
+maintainer made the design decisions and reviewed every result. Roles are listed in
+[`CONTRIBUTORS.md`](CONTRIBUTORS.md).
+
+[![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)
