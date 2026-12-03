@@ -1,60 +1,58 @@
-# Brutal Garden for DeepSeek Harness
+# Brutal Garden для DeepSeek Harness
 
-Neo-brutalist theme: warm stone instead of cold gray, a lime accent, not a single
-rounded corner, hard offset shadows instead of blurred ones, 2–3 px frames. A port
-of the visual logic of [obsidian-brutalgarden](https://github.com/rustam-aka-rust/obsidian-brutalgarden)
-(MIT) onto the DSH client layer.
+Нео-бруталистская тема: тёплый камень вместо холодного серого, лаймовый акцент,
+ни одного скруглённого угла, жёсткие offset-тени вместо размытых, рамки 2–3 px.
+Порт визуальной логики [obsidian-brutalgarden](https://github.com/rustam-aka-rust/obsidian-brutalgarden)
+(MIT) на клиентский слой DSH.
 
-![Brutal Garden: dark scheme](screenshots/app-dark.png)
+![Brutal Garden: тёмная схема](refs/analysis/stage5-dark.png)
 
-## What it does
+## Что делает
 
-- **Palette.** Warm stone `#1c1917` instead of a cold neutral background, lime accent
-  `#c2f970`, paper `#f4f4f0` in the light scheme. All 157 color tokens that define the
-  installed DSH styles are covered, plus 195 pairs of `{light, dark}` in total.
-- **Warm neutrals.** Components take gray surfaces not from the semantic layer but from
-  static ramps, and those are cold ("bluish" right in the name). 38 neutral steps are
-  remapped onto equal-lightness steps of the warm ramp: the hierarchy is preserved,
-  the hue changes.
-- **Shape.** Radii are driven to zero (including the `999px`/`50%` literals in the
-  component sheets), elevation is a 2 px frame plus a hard offset with no blur, a 3 px
-  focus ring with an offset, a 2 px sidebar seam.
-- **Components.** A quote with a 6 px rule, a table in a 3 px frame with a lime header,
-  underlined links, a code-block frame with a shadow, a square 12 px scrollbar, text
-  selection per scheme.
-- **Light and dark schemes** are both supported; the DSH theme switcher works as usual,
-  the switch applies on the fly and nothing "sticks".
+- **Палитра.** Тёплый камень `#211912` вместо холодного нейтрального фона, лаймовый акцент
+  `#c2f970`, бумага `#f8f4ec` в светлой схеме. Покрыты все 157 цветовых токенов, которые
+  определяют установленные стили DSH, плюс 195 пар `{light, dark}` в сумме.
+- **Тёплые нейтрали.** Компоненты берут серые поверхности не из семантического слоя, а из
+  статических рамп, и те холодные («bluish» прямо в имени). 38 нейтральных ступеней
+  переложены на равносветлотные ступени тёплой рампы: иерархия сохраняется, меняется оттенок.
+- **Форма.** Радиусы сведены к нулю (включая литералы `999px`/`50%` в компонентных листах),
+  elevation — это рамка 2 px плюс жёсткий offset без размытия, фокус-кольцо 3 px с отступом,
+  шов сайдбара 2 px.
+- **Компоненты.** Цитата с линейкой 6 px, таблица в рамке 3 px с лаймовой шапкой,
+  подчёркнутые ссылки, рамка код-блока с тенью, квадратный скроллбар 12 px,
+  выделение текста по схеме.
+- **Светлая и тёмная схемы** поддержаны обе; переключатель темы DSH работает как обычно,
+  переключение применяется на лету и ничего не «залипает».
 
-## How to enable / disable
+## Как включить / выключить
 
-Installed as a normal plugin bundle: **Plugins → Add plugin** (local
-directory `theme`) or `plugin_manager install_bundle` with an absolute path to `theme`,
-then `set_bundle enabled: true` and an app restart.
+Ставится как обычный плагин-бандл: **Плагины → Добавить плагин** (локальный каталог
+`theme`) либо `plugin_manager install_bundle` с абсолютным путём к `theme`, затем
+`set_bundle enabled: true` и перезапуск приложения.
 
-Disabling and removing restore the original DSH look: the theme removes its `<style>` and
-tokens on `dispose`, and no files are left in the profile.
+Выключение и удаление возвращают исходный вид DSH: тема снимает свои `<style>` и токены
+на `dispose`, файлов в профиле не остаётся.
 
-## Limitations
+## Ограничения
 
-- Obsidian callout blocks are not ported: DSH markup has none.
-- Fonts are not bundled: iA Writer is installed locally in the DSH settings, the theme does
-  not override the user's font choice.
-- File-type icons keep their chromatic colors (blue/amber/green) — otherwise file types
-  become indistinguishable; their neutral steps are warm.
-- The ~10 px window edge around the perimeter is the DWM frame around a window with a custom
-  title bar; it is not reachable from CSS, but it always matches the OS scheme.
-- Syntax highlighting is recolored through the shiki css-variables theme (`--shiki-*`).
+- Callout-блоки Obsidian не переносятся: в разметке DSH их нет.
+- Шрифты не бандлятся: iA Writer ставится локально в настройках DSH, тема не перебивает
+  пользовательский выбор шрифта.
+- Иконки типов файлов сохраняют хроматические цвета (синий/амбер/зелёный) — иначе теряется
+  различение типов; нейтральные ступени у них тёплые.
+- Кромка окна ~10 px по периметру — рамка DWM вокруг окна с кастомным заголовком; из CSS
+  недоступна, но всегда совпадает со схемой ОС.
+- Подсветка кода перекрашена через css-variables theme shiki (`--shiki-*`).
 
-## Checks
+## Проверки
 
-The theme is not "by eye": six gates in the development repository check token coverage, contrast, chunk
-loader semantics, geometry, components and live-window pixels. Details and commands are in
-the bundle's `README.md`.
+Тема не «на глаз»: шесть гейтов в `tools/` проверяют покрытие токенов, контраст,
+семантику загрузчика чанков, геометрию, компоненты и пиксели живого окна. Подробности
+и команды — в `README.md` бандла.
 
-## Attribution
+## Атрибуция
 
-The palette, proportions and visual logic come from the **BrutalGarden** theme
+Палитра, пропорции и визуальная логика — из темы **BrutalGarden**
 ([obsidian-brutalgarden](https://github.com/rustam-aka-rust/obsidian-brutalgarden),
-author [rustam-aka-rust](https://github.com/rustam-aka-rust)), MIT licensed.
-The code of this port is MIT (`LICENSE`), the upstream license with its copyright notice is
-`LICENSE-BrutalGarden`, the scope of derivation is described in `NOTICE`.
+автор [rustam-aka-rust](https://github.com/rustam-aka-rust)), лицензия MIT.
+Код этого порта — MIT (`LICENSE`), лицензия апстрима с его copyright-уведомлением — `LICENSE-BrutalGarden`, объём производности — `NOTICE`.

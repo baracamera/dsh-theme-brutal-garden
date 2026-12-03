@@ -145,6 +145,40 @@ textarea,
   box-shadow: inset 0 0 0 2px var(--dsh-button-outline-color, var(--dsw-alias-border-l3));
 }
 
+/* ---------- dotted canvas ---------- */
+/* The canvas is paper, and paper in this look has a dot grid on it.
+   Where the dots have to go was measured, not guessed. Painting the app frame
+   (mP3x-q_frame, the element that carries background: var(--dsw-alias-bg-base))
+   produces nothing: two opaque children sit on top of it and cover every pixel
+   of it — the sidebar root and the conversation root. A probe that walked the
+   DOM for elements whose computed background equals the canvas colour returned
+   exactly those two as the large painters, and each carries a stable hook: the
+   data-shortcut-modal="sidebar" attribute and the data-phase attribute. So the
+   pattern goes there, and the frame keeps it as a fallback for the gaps between
+   them.
+   background-attachment: fixed is the part that matters: with per-element
+   origins the grid would restart at every box, and the seam between the sidebar
+   and the conversation would show a phase break as soon as the sidebar is
+   resized. Fixed puts the whole window on one grid, and the texture stays put
+   while the conversation scrolls — like a desk under the paper.
+   Dots: 14px pitch, 1px core, colour from --dsh-dot, which flips with the
+   scheme. Panels and cards paint their own opaque fills, so the grid only shows
+   on the canvas — texture under the work, not under the text. */
+[class*="frame"]:has([class*="sidebarCol"]),
+[data-shortcut-modal="sidebar"],
+[data-phase] {
+  --dsh-dot: rgba(86, 62, 38, 0.20);
+  background-image: radial-gradient(var(--dsh-dot) 1px, transparent 1.3px);
+  background-size: 14px 14px;
+  background-attachment: fixed;
+}
+
+body[data-ds-dark-theme] [class*="frame"]:has([class*="sidebarCol"]),
+body[data-ds-dark-theme] [data-shortcut-modal="sidebar"],
+body[data-ds-dark-theme] [data-phase] {
+  --dsh-dot: rgba(244, 214, 176, 0.13);
+}
+
 /* ---------- structural frame ---------- */
 /* The sidebar/centre separator is the app's one structural line; at the stock
    0.5px it reads as a seam rather than a frame.

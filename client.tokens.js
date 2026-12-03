@@ -1,7 +1,10 @@
 // Brutal Garden — the colour map (stage 2).
 //
 // One line per DSH palette token: '--token': ['light value', 'dark value'].
-// Authored from obsidian-brutalgarden (MIT): Paper #F4F4F0 / Soft Night #1C1917,
+// Authored from obsidian-brutalgarden (MIT): Paper #F4F4F0 / Soft Night #1C1917.
+// 1.2.0 warms both ramps programmatically (see warm() at the bottom of this
+// factory): the canvas is #f8f4ec on paper and #211912 on stone, with every
+// neutral shifted and every accent left alone.
 // lime #C2F970, blue #2E5CFF (paper) | #6F8DFF (stone), orange #FF6B35 | #FF8C5F.
 // The scale objects below are Brutal Garden's own --color-base-* ramp, so every
 // value traces back to one of two source palettes instead of being invented here.
@@ -344,6 +347,88 @@ window.__ModuleLoader__.load({
     for (const name of Object.keys(TOKENS)) {
       const [light, dark] = TOKENS[name]
       pairs[name] = { light, dark }
+    }
+
+    // ---------------------------------------------------------------- warmth
+    // "A little warmer" applied as one rule instead of a hand-edited palette,
+    // because a hand edit drifts: the canvas warmed and the cards beside it did
+    // not, and the seam between them reads as dirt.
+    //
+    // The shift touches only colours that are already neutral (HSL saturation
+    // below NEUTRAL_CEILING): the paper and stone ramps, borders, muted labels.
+    // Accents — lime, blue, orange, the status reds and greens — sit at 0.69+
+    // saturation and are left exactly as they are, so meaning survives.
+    //
+    // Lightness is preserved to the digit. That is the point: contrast is a
+    // function of relative luminance, which depends on L, not on hue, so every
+    // ratio the gates measured before still holds after. The only visible change
+    // is temperature.
+    const NEUTRAL_CEILING = 0.5
+    const WARM_TARGET_HUE = 32 // degrees: amber, not red (6) and not yellow (60)
+    const WARM_HUE_MIX = 0.7 // how far to walk toward the target
+    const WARM_SAT_FACTOR = 2.9 // neutrals read warmer through saturation
+    const WARM_SAT_CAP = 0.5
+
+    const toRgb = (value) => {
+      const hex = /^#([0-9a-f]{6})$/i.exec(value)
+      if (hex !== null) {
+        const n = parseInt(hex[1], 16)
+        return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255, a: null }
+      }
+      const rgba = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)$/i.exec(value)
+      if (rgba !== null) {
+        return { r: +rgba[1], g: +rgba[2], b: +rgba[3], a: rgba[4] ?? null }
+      }
+      return null
+    }
+
+    const rgbToHsl = ({ r, g, b }) => {
+      const rn = r / 255
+      const gn = g / 255
+      const bn = b / 255
+      const max = Math.max(rn, gn, bn)
+      const min = Math.min(rn, gn, bn)
+      const l = (max + min) / 2
+      if (max === min) return { h: 0, s: 0, l }
+      const d = max - min
+      const s = l > 0.5 ? d / (2 - max - min) : d / (max + min)
+      let h
+      if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60
+      else if (max === gn) h = ((bn - rn) / d + 2) * 60
+      else h = ((rn - gn) / d + 4) * 60
+      return { h, s, l }
+    }
+
+    const hslToRgb = ({ h, s, l }) => {
+      const c = (1 - Math.abs(2 * l - 1)) * s
+      const hp = (((h % 360) + 360) % 360) / 60
+      const x = c * (1 - Math.abs((hp % 2) - 1))
+      let rgb
+      if (hp < 1) rgb = [c, x, 0]
+      else if (hp < 2) rgb = [x, c, 0]
+      else if (hp < 3) rgb = [0, c, x]
+      else if (hp < 4) rgb = [0, x, c]
+      else if (hp < 5) rgb = [x, 0, c]
+      else rgb = [c, 0, x]
+      const m = l - c / 2
+      return rgb.map((channel) => Math.round((channel + m) * 255))
+    }
+
+    const warm = (value) => {
+      const rgb = toRgb(value)
+      if (rgb === null) return value
+      const hsl = rgbToHsl(rgb)
+      if (hsl.s === 0 || hsl.s >= NEUTRAL_CEILING) return value
+      const hue = hsl.h + (WARM_TARGET_HUE - hsl.h) * WARM_HUE_MIX
+      const sat = Math.min(WARM_SAT_CAP, hsl.s * WARM_SAT_FACTOR)
+      const [r, g, b] = hslToRgb({ h: hue, s: sat, l: hsl.l })
+      const toHex = (n) => n.toString(16).padStart(2, '0')
+      if (rgb.a === null) return `#${toHex(r)}${toHex(g)}${toHex(b)}`
+      return `rgba(${r}, ${g}, ${b}, ${rgb.a})`
+    }
+
+    for (const name of Object.keys(pairs)) {
+      pairs[name] = { light: warm(pairs[name].light), dark: warm(pairs[name].dark) }
     }
 
     return { TOKENS: pairs }

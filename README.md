@@ -56,7 +56,7 @@ Any of these also registers the bundle in the profile's `dsh.profile.bundles` â€
 the package sits in `node_modules` and never loads.
 
 Either way, **restart the app**: the client bundle is picked up only on a new load.
-To check the install, the chat palette becomes stone `#1c1917`, the send button turns
+To check the install, the chat palette becomes warm espresso `#211912`, the send button turns
 lime, corners are square, and the composer gets a 2 px frame.
 
 To remove it: disable (`set_bundle enabled: false`) or uninstall (`remove_bundle`). Both

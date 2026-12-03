@@ -1,8 +1,8 @@
-# Desktop chrome, icons and the light scheme (stage 5)
+# Desktop chrome, иконки и светлая схема (этап 5)
 
-## Who paints the window frame
+## Кто рисует рамку окна
 
-In `app.asar/lib/main.js`, `createWindow()`:
+В `app.asar/lib/main.js`, `createWindow()`:
 
 ```js
 backgroundColor: chromeFallbackFill(),
@@ -11,83 +11,84 @@ titleBarOverlay: { height: 40, color: chromeFallbackFill(),
                    symbolColor: nativeTheme.shouldUseDarkColors ? "#f9fafb" : "#0f1115" }
 ```
 
-`chromeFallbackFill()` is `#1b1b1c` in the dark scheme and `#f9fafb` in the light one.
-After that the page sends the colors itself over IPC (`dsh-desktop:windows-appearance`), and
-the handler calls `mainWindow.setTitleBarOverlay({ color, symbolColor })`.
+`chromeFallbackFill()` — `#1b1b1c` в тёмной схеме и `#f9fafb` в светлой. Дальше
+страница сама присылает цвета по IPC (`dsh-desktop:windows-appearance`), и хендлер
+вызывает `mainWindow.setTitleBarOverlay({ color, symbolColor })`.
 
-**Measured in the live window.** The window button area (x 1800–1935, y 14–60):
+**Измерено в живом окне.** Область кнопок окна (x 1800–1935, y 14–60):
 
-| Scheme | background | symbols | conclusion |
+| Схема | фон | символы | вывод |
 |---|---|---|---|
-| dark | `#1c1917` (our canvas) | `#d6d3d1` (`label-primary`) | the page already reports our tokens |
-| light | `#f4f4f0` (our paper) | `#1a1a1a` (`label-primary`) | same |
+> Кадры ниже сняты до 1.2.0. В 1.2.0 палитра прогрета: канвас тёмной схемы `#211912`, светлой — `#f8f4ec`, и на канвас добавлена точечная сетка 14px. Сами замеры ниже не переписывались — они остаются протоколом того прогона.
 
-So the fill and the glyphs of the window buttons **need no separate work**: they come from
-`--dsw-specific-sidebar-fill` and `--dsw-alias-label-primary`, which our map sets.
+| тёмная | `#1c1917` (наша подложка) | `#d6d3d1` (`label-primary`) | страница уже сообщает наши токены |
+| светлая | `#f4f4f0` (наша бумага) | `#1a1a1a` (`label-primary`) | то же |
 
-## Window edge: ~10 px, not ours
+То есть заливка и значки кнопок окна **не требуют отдельной работы**: они идут из
+`--dsw-specific-sidebar-fill` и `--dsw-alias-label-primary`, которые задаёт наша карта.
 
-A stripe of exactly 10 device px runs around the window perimeter:
+## Кромка окна: ~10 px, не наши
 
-- dark scheme — `#202020`,
-- light — `#f3f3f3`.
+По периметру окна лежит полоса ровно 10 device px:
 
-These are not our tokens (`#202020` never appears in the installed sheets), and this is not
-`chromeFallbackFill()` (`#1b1b1c` / `#f9fafb`). It is the DWM frame around a window with a
-custom title bar: `PrintWindow` captures it together with the client area. It is painted by
-the OS, changes with the system scheme, and is not reachable from CSS or through
-`titleBarOverlay`; the only lever is `BrowserWindow.backgroundColor` in `main.js`, that is,
-outside the plugin.
+- тёмная схема — `#202020`,
+- светлая — `#f3f3f3`.
 
-**Decision:** we leave it alone and record it as a known limitation. The stripe is always in
-the OS scheme, so it does not read as a foreign color; at the same time it eats ~2.6% of the
-frame area.
+Это не наши токены (в установленных листах `#202020` не встречается ни разу), и это
+не `chromeFallbackFill()` (`#1b1b1c` / `#f9fafb`). Это рамка DWM вокруг окна с
+пользовательским заголовком: `PrintWindow` захватывает её вместе с клиентской
+областью. Красится ОС, меняется вместе с системной схемой, из CSS или через
+`titleBarOverlay` недоступна; единственный рычаг — `BrowserWindow.backgroundColor` в
+`main.js`, то есть вне плагина.
 
-## Scrollbar: overlay, visible only while scrolling
+**Решение:** не трогаем, фиксируем как known limitation. Полоса всегда в схеме ОС,
+поэтому не читается как чужой цвет; при этом она съедает ~2.6% кадра по площади.
 
-Chromium draws the transcript scrollbar as an overlay: in a "quiet" frame it is not there at
-all. Because of that the first version of the gate "found" the window edge (`#202020`, ~9 px)
-and reported it as the thumb — the check passed for the wrong reason. Now the search
-excludes the column with the frame color and prints `SKIP` if there is no bar.
+## Скроллбар: overlay, виден только при прокрутке
 
-Measured on a frame captured right after scrolling:
+Chromium рисует полосу прокрутки транскрипта как overlay: в «спокойном» кадре её
+нет вообще. Из-за этого первая версия гейта «нашла» кромку окна (`#202020`, ~9 px) и
+отчиталась о ней как о ползунке — проверка проходила по неверной причине. Теперь
+поиск исключает колонку с цветом рамки и печатает `SKIP`, если полосы нет.
 
-| Scheme | width | edge | color |
+Измерено на кадре, снятом сразу после прокрутки:
+
+| Схема | ширина | кромка | цвет |
 |---|---|---|---|
-| light | 8 device px (`x=1917`) | first row 8 px = middle 8 px — square | `#dedbd2` (`scrollbar-bg-l1`, paper) |
-| dark | 8 device px | same | `#3a3532` (`STONE[30]`, stone) |
+| светлая | 8 device px (`x=1917`) | первая строка 8 px = середина 8 px — квадрат | `#dedbd2` (`scrollbar-bg-l1`, бумага) |
+| тёмная | 8 device px | то же | `#3a3532` (`STONE[30]`, камень) |
 
-8 px = 12 px bar width minus the transparent 2 px border on each side.
+8 px = 12 px ширины бара минус прозрачная рамка 2 px с каждой стороны.
 
-## Light scheme: a run in the live window
+## Светлая схема: прогон в живом окне
 
-Switching is done by editing `preference` on the `ui-theme` record in
-`~/.dsh/profiles/desktop/cordis.patch.yml`. **The setting applies on the fly, without a
-restart** (the record config is reloaded), so the scheme can be checked right in the running
-window and reverted the same way.
+Переключение — правкой `preference` у записи `ui-theme` в
+`~/.dsh/profiles/desktop/cordis.patch.yml`. **Настройка применяется на лету, без
+перезапуска** (перезагружается конфиг записи), поэтому схему можно проверять прямо
+в работающем окне и так же вернуть обратно.
 
-The run:
+Прогон:
 
-1. `preference: light` → canvas `#f4f4f0` — **83.6%** of the frame, rail seam 2 px
-   `#868684` (this is `border-l3` = black 45% on paper), composer frame 2 px, the seam is
-   continuous across 135/135 rows.
-2. `preference: dark` → `#1c1917` — **79.5%**, the same seams and frames.
-3. `preference: system` → `#1c1917` — 79.5%, matches the previous frame pixel for pixel, so
-   there is no token "sticking".
+1. `preference: light` → подложка `#f4f4f0` — **83.6%** кадра, шов рельса 2 px
+   `#868684` (это `border-l3` = чёрный 45% на бумаге), рамка композера 2 px,
+   шов непрерывен 135/135 строк.
+2. `preference: dark` → `#1c1917` — **79.5%**, те же швы и рамки.
+3. `preference: system` → `#1c1917` — 79.5%, совпадает с предыдущим кадром
+   пиксель в пиксель, то есть «залипания» токенов нет.
 
-In the light scheme the text is `#1a1a1a` (ink), inline code has a `#ebebe4` background and
-a `border-l3` frame, the send button in the composer is black with a paper glyph (in the
-source lime is the dark-scheme accent; in the light scheme the accent is ink/blue).
+В светлой схеме текст `#1a1a1a` (ink), вставной код — подложка `#ebebe4` и рамка
+`border-l3`, кнопка отправки в композере чёрная с бумажным значком (в источнике
+лайм — акцент тёмной схемы, в светлой акцент это ink/синий).
 
-Audit of "foreign" colors against the theme palette: **1.06%** of the frame in 1347 shades,
-the largest clusters 0.07–0.08%, all with a bbox across the whole frame: these are subpixel
-text antialiasing (characteristic fringe colors `#1a408f`, `#671a3c`, `#3d1a66`) plus the
-brand `#4176e6` of the file icon in the diff card. No stock blue surfaces.
+Аудит «чужих» цветов по палитре темы: **1.06%** кадра в 1347 оттенках, крупнейшие
+кластеры — 0.07–0.08%, все с bbox через весь кадр: это субпиксельный антиалиасинг
+текста (характерные фринг-цвета `#1a408f`, `#671a3c`, `#3d1a66`) плюс брендовый
+`#4176e6` иконки файла в карточке диффа. Никаких стоковых синих поверхностей.
 
-## Icons
+## Иконки
 
-File types take their color from `--dsh-file-type-*`, and those take it from static ramps
-(`--dsw-static-neutral-bluish-300` for "other", `--dsw-static-deepseek-500` and its neighbors
-for code). Neutral steps are remapped onto the warm ramp (38/38), so gray icons stop being
-cold. Chromatic ones are left as they are: they distinguish file types, and recoloring them
-lime would cost that distinguishability.
+Типы файлов берут цвет из `--dsh-file-type-*`, а те — из статических рамп
+(`--dsw-static-neutral-bluish-300` для «прочих», `--dsw-static-deepseek-500` и
+соседние для кода). Нейтральные ступени переложены на тёплую рампу (38/38), поэтому
+серые иконки перестают быть холодными. Хроматические оставлены как есть: они
+различают типы файлов, и перекраска в лайм стоила бы этой различимости.
