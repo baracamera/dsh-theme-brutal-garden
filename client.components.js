@@ -188,6 +188,29 @@ body[data-ds-dark-theme] ::selection {
   background-color: rgba(194, 249, 112, 0.28);
   color: var(--dsw-alias-label-primary);
 }
+
+/* ===================== composer send button ===================== */
+/* On paper the send button is ink and its hover state is also ink
+   (--dsw-alias-button-primary-hover is #000000 in the light scheme), so hovering
+   it changes nothing — the button reads as permanently black. On stone it is
+   lime with a lighter lime on hover, which is the intended feel.
+   The component reads --dsw-alias-button-info-fill for the fill and
+   --dsw-alias-label-on-color for the icon (046-root.css), and both are single
+   per-scheme tokens: a token cannot express "on hover". So the hover state is
+   written as a rule, scoped to the light scheme only — dark already behaves.
+   Selector: the send button is the only [class*="_primary"] inside the composer
+   card (verified in the live DOM: 1 match under [data-phase]), and
+   [data-composer-card] is a stable data attribute, unlike the hashed class
+   GRgSLq_primary whose prefix changes per build.
+   Colours: brand lime for the fill, the stone canvas for the icon — the same
+   pairing the dark scheme uses (measured in the live dark UI: rgb(33,25,18)).
+   Contrast 12.8:1, so the arrow stays legible. */
+@media (hover: hover) {
+  body:not([data-ds-dark-theme]) [data-composer-card] [class*="_primary"]:hover:not(:disabled) {
+    background: ${LIME};
+    color: #211912;
+  }
+}
 `
 
     return { COMPONENTS_CSS }

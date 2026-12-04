@@ -1,101 +1,128 @@
-> Paths such as `tools/…` and `refs/…` below refer to the development repository this bundle was built in (they hold the measuring harness and copies of the installed DSH stylesheets). This repository ships the theme itself.
+# Слой компонентов (этап 4)
 
-# Components layer (stage 4)
+Файл: `theme/client.components.js` → `COMPONENTS_CSS`, инжектится отдельным
+`<style data-dsh-layer="components">`. Палитра и геометрия живут в других слоях;
+здесь только то, что те токены и общий сброс выразить не могут — **структура**,
+которую стоковые правила никогда не объявляли.
 
-File: `client.components.js` → `COMPONENTS_CSS`, injected as a separate
-`<style data-dsh-layer="components">`. The palette and geometry live in other layers; here
-there is only what those tokens and the global reset cannot express — **structure** that
-the stock rules never declared.
+## Зачем отдельный слой, а не токены
 
-## Why a separate layer, not tokens
+Токен-карта (этап 2) задаёт 157 цветовых переменных, слой формы (этап 3) —
+радиусы, рамки, тени и фокус. Но `box-shadow: var(--dsw-elevation-*)` не умеет
+добавить цитате линейку 6px, а `border-radius: 0` не умеет превратить
+безрамочную таблицу в брутальный контейнер: это литералы в компонентных листах.
+Их и переопределяет этот слой.
 
-The token map (stage 2) sets 157 color variables, the shape layer (stage 3) sets radii,
-frames, shadows and focus. But `box-shadow: var(--dsw-elevation-*)` cannot add a 6px rule
-to a quote, and `border-radius: 0` cannot turn a borderless table into a brutalist
-container: those are literals in the component sheets. This layer overrides them.
+## Как цепляемся к компонентам
 
-## How we hook into components
+Классы — CSS-modules хэши, у которых меняется и префикс, и хвостовое число
+(`._markdown_13jw0_5`, `.mP3x-q_sidebarCol`). Устойчивых опор две:
 
-Classes are CSS-modules hashes where both the prefix and the trailing number change
-(`._markdown_13jw0_5`, `.mP3x-q_sidebarCol`). There are two stable anchors:
-
-| Anchor | What it is | Why it is stable |
+| Опорa | Что это | Почему устойчиво |
 |---|---|---|
-| `[class*="_markdown_"]` | root of the rendered markdown | `_markdown_` is an infix shared by all builds; the tail is ignored |
-| `.md-code-block` | wrapper of a fenced block | a second, **unhashed** class: the frontend renders `<div class="<hash>_block_kjs70_4 md-code-block" data-code-wrap>`. Confirmed in `dsh-web-frontend/dist/assets/index-*.js` |
+| `[class*="_markdown_"]` | корень отрендеренного markdown | `_markdown_` — инфикс, общий у всех сборок; хвост игнорируется |
+| `.md-code-block` | обёртка фенсед-блока | второй, **нехэшированный** класс: фронтенд рендерит `<div class="<hash>_block_kjs70_4 md-code-block" data-code-wrap>`. Подтверждено в `dsh-web-frontend/dist/assets/index-*.js` |
 
-Everything else is tags (`h1`, `h2`, `blockquote`, `hr`, `table`, `th`, `td`,
-`:not(pre) > code`, `a`, `mark`) and element pseudo-elements (`::-webkit-scrollbar-thumb`,
-`::selection`).
+Всё остальное — теги (`h1`, `h2`, `blockquote`, `hr`, `table`, `th`, `td`,
+`:not(pre) > code`, `a`, `mark`) и элементные псевдоэлементы
+(`::-webkit-scrollbar-thumb`, `::selection`).
 
-## What is ported from the source theme
+## Что портировано из исходной темы
 
-Sections 5, 6, 9, 10, 11 of `obsidian-brutalgarden/theme.css`.
+Разделы `obsidian-brutalgarden/theme.css` 5, 6, 9, 10, 11.
 
-| Surface | Source (Obsidian) | Here |
+| Поверхность | Источник (Obsidian) | Здесь |
 |---|---|---|
-| H1 | `uppercase`, `letter-spacing:-0.02em`, 700 | same, additive to `font: var(--dsw-font-markdown-h1)` |
-| H2 | `border-bottom:3px`, `padding-bottom:.25em` | same |
-| Quote | background `secondary` + `border-left:6px` in blue | background `--dsw-alias-bg-layer-2`, rule `--dsw-alias-link` (paper — blue `#2e5cff`, stone — lime) |
-| HR | `--hr-thickness:3px` | `height:3px` (stock — `.5px`) |
-| Inline code | `border:2px` | `2px` in color `border-l3` (stock — `.5px` in color `border-l1`) |
-| Code block | `border:3px` + `shadow-brutal` | 3px frame + `3px 3px 0 var(--dsh-hard-shadow)` |
-| Table | 3px frame, shadow, `th` lime/uppercase/700, `td` 2px | same, `th` in the dark scheme — lime 18% |
-| Link | fill-underline | 2px underline in the link color, `offset 3px`, full color on hover |
-| Mark | lime + 1px frame | same |
+| H1 | `uppercase`, `letter-spacing:-0.02em`, 700 | то же, аддитивно к `font: var(--dsw-font-markdown-h1)` |
+| H2 | `border-bottom:3px`, `padding-bottom:.25em` | то же |
+| Цитата | фон `secondary` + `border-left:6px` синим | фон `--dsw-alias-bg-layer-2`, линейка `--dsw-alias-link` (бумага — синий `#2e5cff`, камень — лайм) |
+| HR | `--hr-thickness:3px` | `height:3px` (сток — `.5px`) |
+| Inline-код | `border:2px` | `2px` цвета `border-l3` (сток — `.5px` цвета `border-l1`) |
+| Код-блок | `border:3px` + `shadow-brutal` | рамка 3px + `3px 3px 0 var(--dsh-hard-shadow)` |
+| Таблица | рамка 3px, тень, `th` лаймом/uppercase/700, `td` 2px | то же, `th` в тёмной схеме — лайм 18% |
+| Ссылка | заливка-подчёркивание | 2px подчёркивание цветом ссылки, `offset 3px`, в hover — полный цвет |
+| Mark | лайм + рамка 1px | то же |
 
-**Why links are not a gradient fill.** In the source it is
-`linear-gradient(transparent 60%, var(--neo-orange) 60%)` on internal links and a
-translucent blue on external ones. In chat the link length is arbitrary, and there is
-already a lime accent around it — the fill starts competing with the background. A thick
-line under the text reads the same way but does not break the line's horizontal flow.
+**Почему ссылки не градиентной заливкой.** В исходнике это
+`linear-gradient(transparent 60%, var(--neo-orange) 60%)` по внутренним ссылкам
+и синяя полупрозрачная по внешним. В чате длина ссылки произвольная, а вокруг
+уже лаймовый акцент — заливка начинает конкурировать с фоном. Толстая линия под
+текстом читается так же, но не ломает горизонталь строки.
 
-## Dark scheme
+## Тёмная схема
 
-Three rules with `body[data-ds-dark-theme]` — where the source itself makes a separate
-variant: table header (lime 18% instead of solid lime), `mark` (lime 25% + a translucent
-frame), text selection (lime 28%).
+Три правила с `body[data-ds-dark-theme]` — там, где источник сам делает
+отдельный вариант: заголовок таблицы (лайм 18% вместо сплошного лайма), `mark`
+(лайм 25% + полупрозрачная рамка), выделение текста (лайм 28%).
 
-## Scrollbar and selection
+## Скроллбар и выделение
 
-- The stock CSS draws the thumb as a pill: `border-radius:999px` + `corner-shape:round`.
-  The universal reset of the shape layer (`*, *::before, *::after`) does not reach
-  **element** pseudo-elements, so the thumb stayed round. Here it is named explicitly and
-  zeroed; the width (12px) and the inset (2px) go through variables the stock rules
-  already read (`--dsh-scrollbar-width`, `--dsh-scrollbar-thumb-border`).
-- `::selection` is not declared **even once** in the bundle (checked: zero rules), meaning the
-  OS highlight was in effect. Now: paper — black background with white text, stone — lime
-  28% (as in the source).
+- Сток рисует ползунок пилюлей: `border-radius:999px` + `corner-shape:round`.
+  Универсальный сброс слоя формы (`*, *::before, *::after`) до
+  **элементных** псевдоэлементов не достаёт, поэтому ползунок оставался круглым.
+  Здесь он назван прямо и обнулён; ширина (12px) и отступ (2px) идут через
+  переменные, которые стоковые правила уже читают
+  (`--dsh-scrollbar-width`, `--dsh-scrollbar-thumb-border`).
+- `::selection` в бандле не объявлен **ни разу** (проверено: ноль правил), то
+  есть работала подсветка ОС. Теперь: бумага — чёрный фон с белым текстом,
+  камень — лайм 28% (как в источнике).
 
-## Gates
+## Гейты
 
-- `node tools/module-harness.cjs` — loader semantics: the third chunk resolves, `apply`
-  mounts **two** sheets tagged `shape`/`components`, dispose removes both, 16 CSS fragments
-  are in place.
-- `node tools/components-preview.cjs` — **48 checks × 2 schemes** on real sheets from the
-  bundle and real hash classes. It checks `getComputedStyle` (who actually won the
-  cascade), not the presence of a declaration: the stock CSS already declares a `.5px` code
-  frame and `padding-left:0` on the first cell, so a text test would pass without the layer
-  too. Separately it checks that the layer's `::-webkit-scrollbar-thumb` rule is **last**
-  in the cascade, and that `::selection` comes from the scheme actually applied to the
-  document.
-- `node tools/shape-preview.cjs` — 30/30 × 2, shape regression.
+- `node tools/module-harness.cjs` — семантика загрузчика: третий чанк резолвится,
+  `apply` ставит **два** листа с метками `shape`/`components`, dispose снимает оба,
+  16 фрагментов CSS на месте.
+- `node tools/components-preview.cjs` — **36 проверок × 2 схемы** на настоящих
+  листах из бандла и настоящих хэш-классах. Проверяется `getComputedStyle` (кто
+  реально выиграл каскад), а не наличие объявления: сток уже объявляет `.5px`
+  рамку кода и `padding-left:0` у первой ячейки, поэтому текстовый тест проходил
+  бы и без слоя. Отдельно проверяется, что правило `::-webkit-scrollbar-thumb`
+  слоя — **последнее** в каскаде, и что `::selection` берётся из схемы, которая к
+  документу действительно применяется.
+- `node tools/shape-preview.cjs` — 25/25 × 2, регресс формы.
 
-## Fonts: the decision
+## Шрифты: решение
 
-The theme **does not set fonts**, and that is deliberate:
+Тема **не задаёт шрифты**, и это осознанно:
 
-- The source theme does not bundle them either — it declares stacks on Obsidian variables
+- Исходная тема тоже их не бандлит — она объявляет стеки на переменных Obsidian
   (`--font-text-theme: "iA Writer Duo S"`, `--font-interface-theme: "iA Writer
-  Quattro S"`, `--font-monospace-theme: "iA Writer Mono S"`) and notes that user settings
-  override them.
-- The DSH profile already has exactly this set: `textFontFamily: "iA Writer Duo S"`,
+  Quattro S"`, `--font-monospace-theme: "iA Writer Mono S"`) и напоминает, что
+  пользовательские настройки перебивают их.
+- В профиле DSH уже стоит ровно этот набор: `textFontFamily: "iA Writer Duo S"`,
   `codeFontFamily: "iA Writer Mono S"`, `terminalFontFamily: "iA Writer Quattro S"`,
-  `fontSize: 14`. All three families are installed on the system (verified with
+  `fontSize: 14`. Все три семейства установлены в системе (проверено
   `InstalledFontCollection`).
-- Overriding `--dsw-font-family` from the theme would mean breaking the user's font choice
-  in settings, which in DSH is written onto `body` through `--dsh-font-family-text`.
-- `--dsw-font-family-brand: 'Montserrat'` is **DSH's own** font, not the theme's: it is
-  used only on the onboarding screen (`.GAdqeW_page :lang(en) h1`, the brand) and is not
-  installed on the system, so it silently falls back to the text stack. There is nothing to
-  change for brutalism's sake: it is a screen the user sees once.
+- Перебивать `--dsw-font-family` из темы значило бы сломать пользовательский
+  выбор шрифта в настройках, который в DSH пишется на `body` через
+  `--dsh-font-family-text`.
+- `--dsw-font-family-brand: 'Montserrat'` — шрифт **самого DSH**, не темы:
+  он используется только на онбординг-экране (`.GAdqeW_page :lang(en) h1`, бренд)
+  и в системе не установлен, то есть тихо падает на текстовый стек. Менять его
+  ради брутализма нечего: это экран, который пользователь видит один раз.
+
+### Кнопка «Отправить сообщение»
+
+В светлой схеме кнопка `GRgSLq_primary` красится токеном `button-info-fill`
+(чернила `#1a1a1a`, иконка — бумага), а её `:hover` — токеном
+`button-info-hover`, который в светлой схеме тоже `#000000`. Наведения не видно:
+кнопка читается как **всегда чёрная**, тогда как в тёмной схеме она лаймовая и
+светлеет при наведении.
+
+Оба токена односхемные, а состояние `:hover` токеном не выразить, поэтому правило
+написано отдельно и **только для светлой схемы**:
+
+```css
+body:not([data-ds-dark-theme]) [data-composer-card] [class*="_primary"]:hover:not(:disabled) {
+  background: #c2f970;  /* брендовый лайм */
+  color: #211912;       /* камень — та же пара, что в тёмной схеме */
+}
+```
+
+Селектор опирается на `data-composer-card` — стабильный атрибут, а не на хэш класса
+`GRgSLq_primary`, чей префикс меняется между сборками. Проверено в живом DOM: под
+`[data-phase]` такая кнопка ровно одна, поэтому правило не задевает другие
+`_primary`. Контраст иконки на лайме — 12.8:1.
+
+`:disabled` в селекторе не случаен: на пустом поле кнопка неактивна, и подсвечивать
+её наведением было бы ложным сигналом «можно отправить».
