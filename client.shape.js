@@ -161,22 +161,26 @@ textarea,
    and the conversation would show a phase break as soon as the sidebar is
    resized. Fixed puts the whole window on one grid, and the texture stays put
    while the conversation scrolls — like a desk under the paper.
-   Dots: 14px pitch, 1px core, colour from --dsh-dot, which flips with the
-   scheme. Panels and cards paint their own opaque fills, so the grid only shows
-   on the canvas — texture under the work, not under the text. */
+   Dots are copied from the source theme, not eyeballed: radial-gradient with a
+   1px core and a 1px stop (a hard dot, no soft halo) at a 24px pitch, in a flat
+   colour that sits ~1.1:1 against the canvas. The first attempt here used a 14px
+   pitch and a 20% overlay — twice as dense and twice as loud as the original,
+   which is why it read as texture instead of paper. */
 [class*="frame"]:has([class*="sidebarCol"]),
 [data-shortcut-modal="sidebar"],
 [data-phase] {
-  --dsh-dot: rgba(86, 62, 38, 0.20);
-  background-image: radial-gradient(var(--dsh-dot) 1px, transparent 1.3px);
-  background-size: 14px 14px;
+  /* Source theme: --grid-dot #e0e0d6 on paper, #292524 on stone, both ~1.1:1.
+     Values below keep that relationship against this theme's warmer canvas. */
+  --dsh-dot: #f1eade;
+  background-image: radial-gradient(var(--dsh-dot) 1px, transparent 1px);
+  background-size: 24px 24px;
   background-attachment: fixed;
 }
 
 body[data-ds-dark-theme] [class*="frame"]:has([class*="sidebarCol"]),
 body[data-ds-dark-theme] [data-shortcut-modal="sidebar"],
 body[data-ds-dark-theme] [data-phase] {
-  --dsh-dot: rgba(244, 214, 176, 0.13);
+  --dsh-dot: #2c241c;
 }
 
 /* ---------- structural frame ---------- */
