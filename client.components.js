@@ -211,6 +211,66 @@ body[data-ds-dark-theme] ::selection {
     color: #211912;
   }
 }
+
+/* ===================== buttons: physical press ===================== */
+/* Source, section 15 "КНОПКИ — эффект физического нажатия":
+     button:not(.clickable-icon), .mod-cta {
+       border: 3px solid var(--background-modifier-border) !important;
+       box-shadow: var(--shadow-brutal-sm);       // 3px 3px 0
+       font-weight: 700;
+       transition: transform .05s, box-shadow .05s;
+     }
+     button:not(.clickable-icon):active { transform: translate(2px, 2px); box-shadow: none }
+   The press is the point: the button sinks by the shadow's offset and the shadow
+   disappears, so it reads as physically pushed into the paper.
+   Scope. Only text-button variants, listed explicitly: DSH's icon buttons (rail,
+   toolbar, copy, zoom, info, panel) live in 28px rows where a 3px frame plus a
+   3px shadow wrecks the layout, and the source excludes its icon buttons for the
+   same reason (.clickable-icon). The list below is the CSS-modules *names* —
+   secondaryButton, primaryButton, linkButton, dangerButton, the _outline_
+   primitive, and the legacy button-* hooks from the fortune sheets.
+   Colours. The source uses pure black on paper and #57534e on stone; ours follow
+   the warmed palette (ink #1a1a1a, border-l3 #605445), and the shadow uses the
+   theme's hard-shadow variable, which is lime-tinted on stone.
+   The inset ring an outline button paints in the shape layer is replaced rather
+   than doubled: box-shadow is one property, so the offset wins. */
+body {
+  --dsh-button-frame: #1a1a1a;
+}
+
+body[data-ds-dark-theme] {
+  --dsh-button-frame: #605445;
+}
+
+button:is(
+  [class*="secondaryButton"],
+  [class*="primaryButton"],
+  [class*="linkButton"],
+  [class*="dangerButton"],
+  [class*="_outline_"],
+  .button-basic,
+  .button-default,
+  .button-danger
+) {
+  border: 3px solid var(--dsh-button-frame) !important;
+  box-shadow: 3px 3px 0 var(--dsh-hard-shadow);
+  font-weight: 700;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+button:is(
+  [class*="secondaryButton"],
+  [class*="primaryButton"],
+  [class*="linkButton"],
+  [class*="dangerButton"],
+  [class*="_outline_"],
+  .button-basic,
+  .button-default,
+  .button-danger
+):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
 `
 
     return { COMPONENTS_CSS }
