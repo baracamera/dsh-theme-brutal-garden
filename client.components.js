@@ -6,17 +6,23 @@
 // underlined link. Those are literals in component CSS, so they need their own
 // sheet. Ported from obsidian-brutalgarden (MIT), sections 5, 6, 9, 10, 11.
 //
-// Selector strategy. Component classes are CSS-modules hashes; the prefix and
-// the trailing number change with every build (._markdown_13jw0_5,
-// .mP3x-q_sidebarCol). What is stable is the "_markdown_" infix and, for code
-// blocks, an additional unhashed class: the frontend renders
+// Selector strategy. Component classes are CSS-modules hashes, and the naming
+// scheme moved in 0.3.0: 0.2.x produced `_markdown_13jw0_5` (leading and
+// trailing underscore around the name), 0.3.0 produces `GRA1Wq_markdown`
+// (`<hash>_<name>`, e.g. `O0EOaW_button O0EOaW_primary O0EOaW_md`). What both
+// share is `_markdown` / `_primary` / `_outline`, so every selector below keys
+// on the underscored name without a trailing underscore, and that matches either
+// build. Code blocks additionally carry an unhashed class:
 //   <div class="<hash>_block_kjs70_4 md-code-block" data-code-wrap="…">
-// (verified in dsh-web-frontend/dist/assets/index-*.js), so `.md-code-block` is
-// a public hook. Everything below is keyed on one of those two anchors.
+// so `.md-code-block` is a public hook. Everything below is keyed on one of
+// those anchors.
 //
 // Specificity notes are inline where the stock sheet would otherwise win.
 window.__ModuleLoader__.load({
-  id: 'dsh-theme-brutal-garden/client',
+  // Package id, not `<package>/client`: DSH >= 0.3.0 builds the chunk id as
+  // `${id}/${chunk}` without stripping the `/client` suffix the way older
+  // loaders did. Same rule as client.shape.js and client.tokens.js.
+  id: 'dsh-theme-brutal-garden',
   chunk: 'client.components.js',
   factory() {
     const LIME = '#c2f970'
@@ -28,14 +34,14 @@ window.__ModuleLoader__.load({
    weight 700, so density is carried by size, uppercase and negative tracking
    instead of a heavier weight. The stock rule sets only
    font: var(--dsw-font-markdown-h1), so these three are additive. */
-[class*="_markdown_"] h1 {
+body [class*="_markdown"] h1 {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   font-weight: 700;
 }
 
 /* Source: "H2 — подчёркнут жирной линией, как на сайте". */
-[class*="_markdown_"] h2 {
+body [class*="_markdown"] h2 {
   border-bottom: 3px solid var(--dsw-alias-border-l3);
   padding-bottom: 0.25em;
   letter-spacing: -0.01em;
@@ -47,7 +53,7 @@ window.__ModuleLoader__.load({
    --dsw-alias-link carries that blue on paper and lime on stone, which is this
    theme's adaptation of --neo-blue for the dark scheme (raw #2e5cff sits at
    ~2.5:1 against #26211e). */
-[class*="_markdown_"] blockquote {
+body [class*="_markdown"] blockquote {
   border-left: 6px solid var(--dsw-alias-link);
   background: var(--dsw-alias-bg-layer-2);
   padding: 1rem 1.25rem;
@@ -56,7 +62,7 @@ window.__ModuleLoader__.load({
 
 /* ===================== markdown: rules and separators ===================== */
 /* Stock: height .5px. A hairline is not a separator in this identity. */
-[class*="_markdown_"] hr {
+body [class*="_markdown"] hr {
   height: 3px;
   background: var(--dsw-alias-border-l3);
 }
@@ -64,7 +70,7 @@ window.__ModuleLoader__.load({
 /* ===================== code ===================== */
 /* Stock inline code: border .5px solid var(--dsw-alias-border-l1) at padding
    0 5px — on stone a #2a2623 hairline is invisible. Source wants 2px. */
-[class*="_markdown_"] :not(pre) > code {
+body [class*="_markdown"] :not(pre) > code {
   border-width: 2px;
   border-style: solid;
   border-color: var(--dsw-alias-border-l3);
@@ -75,7 +81,7 @@ window.__ModuleLoader__.load({
    pre { border: 3px; box-shadow: var(--shadow-brutal-sm) }.
    The banner is sticky inside this box, so the frame has to live here rather
    than on the inner pre — otherwise the banner scrolls out of the frame. */
-.md-code-block {
+body .md-code-block {
   border: 3px solid var(--dsw-alias-border-l3);
   box-shadow: 3px 3px 0 var(--dsh-hard-shadow);
 }
@@ -84,31 +90,31 @@ window.__ModuleLoader__.load({
 /* Source: "10. ТАБЛИЦЫ — brutal-контейнер". Stock is borderless by design
    (.5px rules, padding-left: 0 on the first cell), so this one overrides both
    the box and the cell padding.
-   Specificity: [class*="_markdown_"] table th (0,1,2) beats the stock
+   Specificity: body [class*="_markdown"] table th (0,1,3) beats the stock
    ._tableScroll th (0,1,1); the first-child padding override needs the extra
    :first-child pseudo-class against ._tableScroll th:first-child (0,2,1), which
    is why those two rules are spelled out instead of using padding shorthand. */
-[class*="_markdown_"] table {
+body [class*="_markdown"] table {
   border: 3px solid var(--dsw-alias-border-l3);
   box-shadow: 4px 4px 0 var(--dsh-hard-shadow);
 }
 
-[class*="_markdown_"] table th,
-[class*="_markdown_"] table td {
+body [class*="_markdown"] table th,
+body [class*="_markdown"] table td {
   border: 2px solid var(--dsw-alias-border-l2);
   padding: 8px 12px;
 }
 
-[class*="_markdown_"] table th:first-child,
-[class*="_markdown_"] table td:first-child {
+body [class*="_markdown"] table th:first-child,
+body [class*="_markdown"] table td:first-child {
   padding-left: 12px;
 }
 
-[class*="_markdown_"] table td:last-child {
+body [class*="_markdown"] table td:last-child {
   padding-right: 12px;
 }
 
-[class*="_markdown_"] table th {
+body [class*="_markdown"] table th {
   background: ${LIME};
   color: ${INK};
   text-transform: uppercase;
@@ -118,7 +124,7 @@ window.__ModuleLoader__.load({
 
 /* Dark scheme adaptation from the source (lime at 18% with a stone border,
    label-primary text on top). */
-body[data-ds-dark-theme] [class*="_markdown_"] table th {
+body[data-ds-dark-theme] [class*="_markdown"] table th {
   background: rgba(194, 249, 112, 0.18);
   color: var(--dsw-alias-label-primary);
 }
@@ -129,7 +135,7 @@ body[data-ds-dark-theme] [class*="_markdown_"] table th {
    thick underlined rule in the link colour: same reading, no layout surprise.
    Stock declares text-decoration: none plus invisible 3px side borders used as
    the focus target; those are left alone. */
-[class*="_markdown_"] a {
+body [class*="_markdown"] a {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
@@ -137,21 +143,21 @@ body[data-ds-dark-theme] [class*="_markdown_"] table th {
 }
 
 @media (hover: hover) {
-  [class*="_markdown_"] a:hover {
+  body [class*="_markdown"] a:hover {
     text-decoration-color: var(--dsw-alias-link);
   }
 }
 
 /* ===================== markdown: highlight ===================== */
 /* Source: "==ВЫДЕЛЕНИЕ== — [3Э] Третий Элемент: лайм + тонкая рамка". */
-[class*="_markdown_"] mark {
+body [class*="_markdown"] mark {
   background: ${LIME};
   color: ${INK};
   border: 1px solid #000000;
   padding: 0 0.15em;
 }
 
-body[data-ds-dark-theme] [class*="_markdown_"] mark {
+body[data-ds-dark-theme] [class*="_markdown"] mark {
   background: rgba(194, 249, 112, 0.25);
   color: var(--dsw-alias-label-primary);
   border-color: rgba(194, 249, 112, 0.5);
@@ -226,9 +232,14 @@ body[data-ds-dark-theme] ::selection {
    Scope. Only text-button variants, listed explicitly: DSH's icon buttons (rail,
    toolbar, copy, zoom, info, panel) live in 28px rows where a 3px frame plus a
    3px shadow wrecks the layout, and the source excludes its icon buttons for the
-   same reason (.clickable-icon). The list below is the CSS-modules *names* —
-   secondaryButton, primaryButton, linkButton, dangerButton, the _outline_
-   primitive, and the legacy button-* hooks from the fortune sheets.
+   same reason (.clickable-icon). The list below is the CSS-modules *names*:
+   0.2.x called them secondaryButton / primaryButton / linkButton / dangerButton
+   and the _outline_ primitive; 0.3.0 rebuilt the Button primitive around
+   variant classes (hash_primary, hash_outline, hash_ghost) and the old names
+   survive only in a few packages, so both spellings are matched. The composer's
+   send button is also hash_primary, but it is an icon button that already has
+   its own hover rule — it is excluded by its data-composer-card ancestor.
+   Legacy button-* hooks from the fortune sheets stay.
    Colours. The source uses pure black on paper and #57534e on stone; ours follow
    the warmed palette (ink #1a1a1a, border-l3 #605445), and the shadow uses the
    theme's hard-shadow variable, which is lime-tinted on stone.
@@ -242,12 +253,13 @@ body[data-ds-dark-theme] {
   --dsh-button-frame: #605445;
 }
 
-button:is(
+button:not([data-composer-card] *):is(
   [class*="secondaryButton"],
   [class*="primaryButton"],
   [class*="linkButton"],
   [class*="dangerButton"],
-  [class*="_outline_"],
+  [class*="_outline"],
+  [class*="_primary"],
   .button-basic,
   .button-default,
   .button-danger
@@ -258,12 +270,13 @@ button:is(
   transition: transform 0.05s ease, box-shadow 0.05s ease;
 }
 
-button:is(
+button:not([data-composer-card] *):is(
   [class*="secondaryButton"],
   [class*="primaryButton"],
   [class*="linkButton"],
   [class*="dangerButton"],
-  [class*="_outline_"],
+  [class*="_outline"],
+  [class*="_primary"],
   .button-basic,
   .button-default,
   .button-danger

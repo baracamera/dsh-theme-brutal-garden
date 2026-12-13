@@ -19,13 +19,14 @@
 // require.async('./client.shape.js'), so it stays reviewable on its own and is
 // invalidated together with the bundle on reload.
 window.__ModuleLoader__.load({
-  // The loader derives the chunk id as `${stripClientSuffix(id)}/${chunk}`, and
-  // stripClientSuffix only removes a trailing `/client`. Registering this file
-  // under any other id (e.g. `.../client.shape`) produces the wrong chunk id,
-  // and require.async then fails with "loaded without registering" — which
-  // takes the whole bundle down, palette included. Both chunks of one package
-  // therefore register under the same owner id.
-  id: 'dsh-theme-brutal-garden/client',
+  // The loader derives the chunk id as `${id}/${chunk}` with the id used
+  // verbatim (DSH >= 0.3.0; older loaders stripped a trailing `/client` first).
+  // Registering this file under any other id (e.g. `.../client.shape`)
+  // produces the wrong chunk id, and require.async then fails with "loaded
+  // without registering" — which takes the whole bundle down, palette
+  // included. Both chunks of one package therefore register under the package
+  // id, exactly like the built-in packages do.
+  id: 'dsh-theme-brutal-garden',
   chunk: 'client.shape.js',
   factory() {
     // Brutal Garden's hard-shadow colour: ink on paper, a lime glow on warm

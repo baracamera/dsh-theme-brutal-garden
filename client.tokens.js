@@ -13,7 +13,13 @@
 // require.async('./client.tokens.js'), which keeps the map reviewable on its own
 // while the module system invalidates it together with the bundle on reload.
 window.__ModuleLoader__.load({
-  id: 'dsh-theme-brutal-garden/client',
+  // DSH >= 0.3.0 registers a chunk as `${id}/${chunk}` with the id used verbatim;
+  // older loaders additionally stripped a trailing `/client`, which is why this
+  // line used to read `dsh-theme-brutal-garden/client`. The new loader does not
+  // strip, so the owner id must be the package name itself — otherwise the
+  // fetch succeeds, the factory lands under the wrong id, and the whole bundle
+  // (palette included) never applies.
+  id: 'dsh-theme-brutal-garden',
   chunk: 'client.tokens.js',
   factory() {
     // Paper ramp (.theme-light --color-base-*).

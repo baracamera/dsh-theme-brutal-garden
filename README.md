@@ -14,7 +14,7 @@ treatments are taken from that theme (MIT), everything Harness-specific is new.
 > [`LICENSE-BrutalGarden`](LICENSE-BrutalGarden); what exactly was taken is listed in
 > [`NOTICE`](NOTICE).
 
-`MIT` ・ DSH `0.2.2-rc.5` ・ Windows 11 verified ・ light + dark
+`MIT` ・ DSH `0.3.0-rc.1` (requires 0.3.0+) ・ Windows 11 verified ・ light + dark
 
 ![Brutal Garden on DeepSeek Harness, dark scheme](screenshots/app-dark.png)
 

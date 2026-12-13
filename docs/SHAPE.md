@@ -39,23 +39,36 @@ Not a single blur: every shadow is checked as "third length = 0" in the harness.
 ## Chunk registration — the point where the whole bundle fails
 
 `require.async('./client.shape.js')` looks the file up under the identifier
-`stripClientSuffix(id) + '/' + chunk`, where `stripClientSuffix` strips **only** the
-`/client` tail. That is why both chunks of one package register identically:
+`id + '/' + chunk`, with the registration `id` used verbatim. (0.2.x additionally ran
+`stripClientSuffix`, which removed a trailing `/client`; 0.3.0 dropped that step, which is
+why this section used to show `id: 'dsh-theme-brutal-garden/client'`.) Both chunks of one
+package register under the package id, exactly like the built-in packages:
 
 ```js
 window.__ModuleLoader__.load({
-  id: 'dsh-theme-brutal-garden/client',  // ← exactly this tail
+  id: 'dsh-theme-brutal-garden',
   chunk: 'client.shape.js',
   factory() { … },
 })
 ```
 
-Any other `id` (for example `…/client.shape`) yields the id
-`…/client.shape/client.shape.js`: the file is fetched, the factory is not registered,
+Any other `id` (for example `…/client` or `…/client.shape`) yields the wrong chunk id —
+`…/client/client.shape.js` or `…/client.shape/client.shape.js`: the file is fetched, the
+factory is not registered,
 `importChunk` throws "loaded without registering", `apply` fails — and **the palette**
 fails with it, because both layers wait on one `Promise.all`. The symptom in the window is
 the stock theme with no trace of the plugin, with no error on screen. Caught offline:
 `node tools/module-harness.cjs`.
+
+## Markdown selectors and the cascade
+
+Component class names moved in 0.3.0 from `_markdown_13jw0_5` to `GRA1Wq_markdown`
+(`<hash>_<name>`), so the component sheet keys on `[class*="_markdown"]` — the part both
+schemes share. Component sheets are also injected at mount time, after the theme's own
+`<style>`, so equal specificity started losing to stock: quotes, HR, inline code and link
+underlines fell back to hairlines. Every markdown selector (and `.md-code-block`) carries a
+`body` prefix, which wins on specificity instead of relying on injection order. Checked in
+the live DOM for both class spellings and asserted in `tools/module-harness.cjs`.
 
 ## Three decisions worth remembering
 
