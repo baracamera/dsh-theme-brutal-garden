@@ -150,13 +150,16 @@ textarea,
 /* The canvas is paper, and paper in this look has a dot grid on it.
    Where the dots have to go was measured, not guessed. Painting the app frame
    (mP3x-q_frame, the element that carries background: var(--dsw-alias-bg-base))
-   produces nothing: two opaque children sit on top of it and cover every pixel
+   produces nothing: opaque children sit on top of it and cover every pixel
    of it — the sidebar root and the conversation root. A probe that walked the
    DOM for elements whose computed background equals the canvas colour returned
-   exactly those two as the large painters, and each carries a stable hook: the
-   data-shortcut-modal="sidebar" attribute and the data-phase attribute. So the
-   pattern goes there, and the frame keeps it as a fallback for the gaps between
-   them.
+   exactly those two as the large painters. The conversation root still carries
+   data-phase. The sidebar root no longer keeps data-shortcut-modal="sidebar":
+   in DSH 0.3.0 that attribute is only set while the sidebar is a drawer. The
+   expanded root is the <hash>_root direct child of the stable sidebar slot
+   outlet ([data-slot="sidebar"]), targeted below; the data-shortcut-modal
+   selector remains for the drawer. The frame keeps the pattern as a fallback
+   for the gaps between them.
    background-attachment: fixed is the part that matters: with per-element
    origins the grid would restart at every box, and the seam between the sidebar
    and the conversation would show a phase break as soon as the sidebar is
@@ -166,10 +169,18 @@ textarea,
    1px core and a 1px stop (a hard dot, no soft halo) at a 24px pitch, in a flat
    colour that sits ~1.1:1 against the canvas. The first attempt here used a 14px
    pitch and a 20% overlay — twice as dense and twice as loud as the original,
-   which is why it read as texture instead of paper. */
-[class*="frame"]:has([class*="sidebarCol"]),
-[data-shortcut-modal="sidebar"],
-[data-phase] {
+   which is why it read as texture instead of paper.
+   Body-prefixed selectors are deliberate: DSH 0.3.0 injects component sheets
+   on mount, after this stylesheet. The conversation root's stock
+   .root { background: var(--dsw-alias-bg-base) } shorthand then wins on
+   equal specificity and resets background-image to none; the sidebar root's
+   stock .…_root { background: var(--dsw-specific-sidebar-fill) } does the
+   same. The body prefix keeps every dot declaration above those shorthands
+   regardless of insertion order. */
+body [class*="frame"]:has([class*="sidebarCol"]),
+body [data-shortcut-modal="sidebar"],
+body [data-slot="sidebar"] > [class*="_root"],
+body [data-phase] {
   /* Source theme: --grid-dot #e0e0d6 on paper, #292524 on stone, both ~1.1:1.
      Values below keep that relationship against this theme's warmer canvas. */
   --dsh-dot: #f1eade;
@@ -180,6 +191,7 @@ textarea,
 
 body[data-ds-dark-theme] [class*="frame"]:has([class*="sidebarCol"]),
 body[data-ds-dark-theme] [data-shortcut-modal="sidebar"],
+body[data-ds-dark-theme] [data-slot="sidebar"] > [class*="_root"],
 body[data-ds-dark-theme] [data-phase] {
   --dsh-dot: #2c241c;
 }

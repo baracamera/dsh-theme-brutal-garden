@@ -70,6 +70,27 @@ underlines fell back to hairlines. Every markdown selector (and `.md-code-block`
 `body` prefix, which wins on specificity instead of relying on injection order. Checked in
 the live DOM for both class spellings and asserted in `tools/module-harness.cjs`.
 
+## Dotted canvas and the 0.3.0 cascade
+
+The paper grid (24px `radial-gradient`, 1px dot, `background-attachment: fixed`) is
+painted on the elements that actually cover the frame: the conversation root and the
+sidebar root. DSH 0.3.0 broke both hooks in different ways.
+
+- `data-shortcut-modal="sidebar"` is now set only while the sidebar is a drawer. The
+  expanded root is the direct `<hash>_root` child of the stable slot outlet:
+  `body [data-slot="sidebar"] > [class*="_root"]`. The attribute selector stays for
+  the drawer case.
+- Component sheets are injected on mount, after the shape sheet. The stock
+  `.root { background: … }` shorthand then reset `background-image` to `none` at
+  equal specificity. Every dot selector now has a `body` prefix; the dark-colour
+  overrides carry `body[data-ds-dark-theme]`. The frame rule remains only a
+  fallback for the gaps between the opaque roots.
+
+Checked in the live window: dots run on one fixed grid on both the expanded sidebar
+and the conversation (22px pitch in the normalized screenshot). The drawer case
+keeps the existing attribute selector. `tools/module-harness.cjs` guards the
+selector shape.
+
 ## Three decisions worth remembering
 
 **`!important` on `*`.** This is the only way to reach literals declared with high
