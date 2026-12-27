@@ -14,7 +14,7 @@ treatments are taken from that theme (MIT), everything Harness-specific is new.
 > [`LICENSE-BrutalGarden`](LICENSE-BrutalGarden); what exactly was taken is listed in
 > [`NOTICE`](NOTICE).
 
-`MIT` ・ DSH `0.3.0-rc.1` (requires 0.3.0+) ・ Windows 11 verified ・ light + dark
+`MIT` ・ DSH `0.4.0-rc.1` tested (0.3.0+ supported) ・ Windows 11 verified ・ light + dark
 
 ![Brutal Garden on DeepSeek Harness, dark scheme](screenshots/app-dark.png)
 
@@ -22,7 +22,7 @@ treatments are taken from that theme (MIT), everything Harness-specific is new.
 
 | Layer | What it does |
 |---|---|
-| **Palette** (`client.tokens.js`) | 206 `{ light, dark }` pairs: all 157 DSH semantic colour tokens, 11 syntax-highlighting tokens, 38 neutral steps of the static ramps. Warm stone `#1c1917`, paper `#f4f4f0`, lime `#c2f970` |
+| **Palette** (`client.tokens.js`) | 213 `{ light, dark }` pairs: all 164 DSH semantic colour tokens (including the 0.4.0 appearance-selection, presentation-stage and onboarding tokens), 11 syntax-highlighting tokens, 38 neutral steps of the static ramps. Warm stone `#1c1917`, paper `#f4f4f0`, lime `#c2f970` |
 | **Shape** (`client.shape.js`) | Radii → `0` (including the literal `999px` / `50%` in component sheets), elevation = 2 px frame + hard offset with no blur, 3 px focus ring with a 2 px offset, 2 px sidebar seam |
 | **Components** (`client.components.js`) | What colour tokens cannot express: 6 px quote rule, boxed tables with a lime header, underlined links, framed code blocks with a hard shadow, square 12 px scrollbar, `::selection` |
 
@@ -81,7 +81,7 @@ The component layer, rendered on the real DSH stylesheets:
 The theme was built against a measuring harness rather than by eye. The tooling lives in
 the development repository, not in this bundle; what it established:
 
-- **Colour coverage** — 168/168 tokens that the installed DSH stylesheets define (157
+- **Colour coverage** — 175/175 tokens that the installed DSH stylesheets define (164
   semantic + 11 syntax), every one a `{light, dark}` pair; contrast ≥ 3:1 for text on every
   surface, ≥ 2:1 for the two deliberately faint label steps, and ≥ 3.3:1 for every syntax
   token against the code background.

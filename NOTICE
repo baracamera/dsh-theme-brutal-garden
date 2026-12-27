@@ -20,7 +20,7 @@ theme:
 
 ## What is original to this port
 
-- the mapping onto DeepSeek Harness' token system (157 semantic tokens plus 38
+- the mapping onto DeepSeek Harness' token system (164 semantic tokens plus 38
   neutral static ramp steps), including the warm remap of the cool neutral ramps;
 - every selector in `theme/client.components.js` — the upstream file targets
   Obsidian's DOM, none of it applies to DSH, where component classes are

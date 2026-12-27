@@ -79,6 +79,10 @@ window.__ModuleLoader__.load({
       '--dsw-alias-bg-module-platform': [PAPER[25], STONE[20]],
       '--dsw-alias-bg-multi-select': [PAPER[25], STONE[10]],
       '--dsw-alias-bg-overlay': [PAPER[0], STONE[10]],
+      // DSH 0.4.0: presentation stage (full-screen image/artifact viewer) routes
+      // to --dsw-static-neutral-1000, which this theme already paints #141210
+      // in both schemes; mirror that alias instead of letting the stock one in.
+      '--dsw-alias-bg-presentation-stage': ['#141210', '#141210'],
       '--dsw-alias-bg-skeleton': ['rgba(26, 26, 26, 0.05)', 'rgba(214, 211, 209, 0.08)'],
 
       // --------------------------------------------------------------- borders
@@ -114,6 +118,14 @@ window.__ModuleLoader__.load({
       '--dsw-alias-button-tool-bar-fill': ['rgba(87, 83, 78, 0.5)', 'rgba(58, 53, 50, 0.5)'],
       '--dsw-alias-button-tool-bar-fill-invisible': ['rgba(31, 30, 28, 0.36)', 'rgba(26, 23, 21, 0.36)'],
       '--dsw-alias-button-tool-bar-hover': ['rgba(87, 83, 78, 0.62)', 'rgba(90, 85, 78, 0.62)'],
+
+      // ------------------------------------------------------------- appearance
+      // DSH 0.4.0: the Appearance settings rows mark the chosen card with these
+      // two tokens. Stock routes the fill through the ghost-active fill and the
+      // border through the bluish dynamic ramp (700 on paper, 500 on stone);
+      // the same relationships are reproduced here with this theme's values.
+      '--dsw-alias-appearance-selected-fill': [PAPER[25], '#26211e'],
+      '--dsw-alias-appearance-selected-border': [STONE[50], STONE[60]],
 
       // ----------------------------------------------------------------- cards
       '--dsw-alias-card-fill': ['#f8f7f2', '#26211e'],
@@ -201,6 +213,16 @@ window.__ModuleLoader__.load({
       '--dsw-menu-surface-fill': ['rgba(244, 244, 240, 0.7)', 'rgba(38, 33, 30, 0.64)'],
       '--dsw-alias-menu-group-header-fill': ['rgba(244, 244, 240, 0.94)', 'rgba(38, 33, 30, 0.94)'],
       '--dsw-alias-menu-icon': [PAPER[70], STONE[60]],
+
+      // ------------------------------------------------------------- onboarding
+      // DSH 0.4.0: the welcome / login onboarding sheet has its own small palette
+      // (onboarding.css). Stock paints the accent blue, the cards from the bluish
+      // neutral ramp and the checkbox border from border-l2 on stone; the rows
+      // below keep those relationships on this theme's warm ramp and blue accent.
+      '--dsw-alias-onboarding-accent': [BLUE.light, BLUE.dark],
+      '--dsw-alias-onboarding-card-fill': ['color-mix(in srgb, #fafaf9 80%, transparent)', 'color-mix(in srgb, #2e2a28 80%, transparent)'],
+      '--dsw-alias-onboarding-secondary-fill': ['#fafaf9', STONE[35]],
+      '--dsw-alias-onboarding-checkbox-border': ['rgba(20, 18, 16, 0.2)', '#3f3a36'],
 
       // ------------------------------------------------------------- scrollbar
       '--dsw-alias-scrollbar-bg-l1': ['#dedbd2', STONE[30]],

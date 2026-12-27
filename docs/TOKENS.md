@@ -7,9 +7,13 @@ Do not edit by hand: change the source and regenerate.
 
 ## Semantic layer
 
-Coverage: **157 / 157** color tokens that define the installed DSH styles
-(`design-platform.css` + `base.css` + `scrollbar.css`). `--dsw-menu-backdrop-filter` is
+Coverage: **164 / 164** semantic color tokens that define the installed DSH styles
+(`design-platform.css` + `base.css` + `onboarding.css`). `--dsw-menu-backdrop-filter` is
 not mapped: it is a `backdrop-filter`, not a color.
+
+DSH 0.4.0 added `--dsw-alias-bg-presentation-stage`, `--dsw-alias-appearance-selected-fill`,
+`--dsw-alias-appearance-selected-border` and four `--dsw-alias-onboarding-*` tokens — all of
+them are in the map below.
 
 ## Syntax highlighting
 
@@ -39,6 +43,8 @@ the code background; dimmed/caption ≥ 2:1), `node tools/components-preview.cjs
 roles resolve through `var(--shiki-*)` in both schemes).
 | token | light | dark |
 |---|---|---|
+| `--dsw-alias-appearance-selected-border` | `STONE[50]` | `STONE[60]` |
+| `--dsw-alias-appearance-selected-fill` | `PAPER[25]` | `#26211e` |
 | `--dsw-alias-bg-base` | `PAPER[0]` | `STONE[0]` |
 | `--dsw-alias-bg-document-preview` | `PAPER[10]` | `STONE[0]` |
 | `--dsw-alias-bg-document-selection` | `rgba(194, 249, 112, 0.55)` | `rgba(194, 249, 112, 0.28)` |
@@ -53,6 +59,7 @@ roles resolve through `var(--shiki-*)` in both schemes).
 | `--dsw-alias-bg-module-platform` | `PAPER[25]` | `STONE[20]` |
 | `--dsw-alias-bg-multi-select` | `PAPER[25]` | `STONE[10]` |
 | `--dsw-alias-bg-overlay` | `PAPER[0]` | `STONE[10]` |
+| `--dsw-alias-bg-presentation-stage` | `#141210` | `#141210` |
 | `--dsw-alias-bg-skeleton` | `rgba(26, 26, 26, 0.05)` | `rgba(214, 211, 209, 0.08)` |
 | `--dsw-alias-border-inverted` | `rgba(0, 0, 0, 0)` | `rgba(244, 244, 240, 0.06)` |
 | `--dsw-alias-border-inverted2` | `rgba(0, 0, 0, 0)` | `rgba(244, 244, 240, 0.09)` |
@@ -144,6 +151,10 @@ roles resolve through `var(--shiki-*)` in both schemes).
 | `--dsw-alias-markdown-tag` | `PAPER[25]` | `#2a2623` |
 | `--dsw-alias-menu-group-header-fill` | `rgba(244, 244, 240, 0.94)` | `rgba(38, 33, 30, 0.94)` |
 | `--dsw-alias-menu-icon` | `PAPER[70]` | `STONE[60]` |
+| `--dsw-alias-onboarding-accent` | `BLUE.light` | `BLUE.dark` |
+| `--dsw-alias-onboarding-card-fill` | `color-mix(in srgb, #fafaf9 80%, transparent)` | `color-mix(in srgb, #2e2a28 80%, transparent)` |
+| `--dsw-alias-onboarding-checkbox-border` | `rgba(20, 18, 16, 0.2)` | `#3f3a36` |
+| `--dsw-alias-onboarding-secondary-fill` | `#fafaf9` | `STONE[35]` |
 | `--dsw-alias-scrollbar-bg-l1` | `#dedbd2` | `STONE[30]` |
 | `--dsw-alias-scrollbar-bg-l2` | `#dedbd2` | `#4a453f` |
 | `--dsw-alias-scrollbar-hover-l1` | `#cfcbc0` | `#4a453f` |

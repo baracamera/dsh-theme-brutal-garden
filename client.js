@@ -16,7 +16,9 @@
 //
 // All data sets live in package-local chunks this bundle pulls with
 // require.async: the module system invalidates them with the bundle on reload,
-// so each stays a separate reviewable file.
+// so each stays a separate reviewable file. DSH 0.4.0-rc.1 keeps the same
+// loader, `ctx.theme.overrideTokens` contract and CSS-module name scheme; the
+// 1.2.5 bump widens engines.dsh and adds the colour tokens 0.4.0 defines.
 //
 // Values ported from obsidian-brutalgarden (MIT).
 window.__ModuleLoader__.load({
