@@ -14,7 +14,7 @@ treatments are taken from that theme (MIT), everything Harness-specific is new.
 > [`LICENSE-BrutalGarden`](LICENSE-BrutalGarden); what exactly was taken is listed in
 > [`NOTICE`](NOTICE).
 
-`MIT` ・ DSH `0.4.0-rc.1` tested (0.3.0+ supported) ・ Windows 11 verified ・ light + dark
+`MIT` ・ DSH `0.4.0-rc.2` tested (0.3.0+ supported) ・ Windows 11 verified ・ light + dark
 
 ![Brutal Garden on DeepSeek Harness, dark scheme](screenshots/app-dark.png)
 
@@ -95,6 +95,33 @@ the development repository, not in this bundle; what it established:
   scheme that actually applies.
 - **Live window** — pixels of the running desktop app: canvas share, the 2 px sidebar seam,
   2 px frames, and the 8 px painted scrollbar thumb.
+- **Resilience** — `npm run smoke` loads the real client bundle in a stub DOM and checks
+  normal application, disposal, a missing `theme` service, a throwing `overrideTokens`
+  and a missing chunk; with the installed DSH files readable it also checks the running
+  DSH version, future-version acceptance and CSS-token coverage.
+
+## Staying compatible across DSH updates
+
+`engines.dsh` is an open-ended lower bound (`>=0.3.0-rc.1`), so a new DSH release is not
+refused at the version gate before the theme is loaded. The client half degrades instead
+of failing as a whole: the `theme` service is resolved at apply time through
+`ctx.get('theme')`, never through a required `inject`. A missing or changed
+`overrideTokens` skips only the palette layer; the shape and component stylesheets still
+mount. Each chunk loads independently for the same reason.
+
+After a DSH update, run the smoke test from the repository checkout:
+
+```powershell
+npm run smoke
+```
+
+For the live-DSH checks on Windows Desktop (the installed `app.asar` is readable only by
+the app's Electron runtime):
+
+```powershell
+$env:ELECTRON_RUN_AS_NODE = '1'
+& "$env:DSH_NODE_EXECUTABLE" scripts/smoke.mjs
+```
 
 ## Known limitations
 
